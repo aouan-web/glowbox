@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glow Box – Coffrets, parfums et essentiels beauté à Dakar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--burg:#47100b;--burg2:#6a1a1c;--cream:#fbe7c6;--soft:#fff4e2;--gold:#c9a45c;--ink:#47100b;--muted:#7b5a4c;--line:rgba(201,164,92,.45);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.announce{background:var(--cream);color:var(--ink);text-align:center;padding:9px 16px;font-size:.95rem;font-weight:500;display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.announce i{opacity:.4;font-style:normal}
+header{background:var(--burg);color:var(--cream);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 4px 14px rgba(40,8,6,.25)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:80px}
+.search{position:relative;max-width:340px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.8}
+.search input{width:100%;min-width:0;padding:11px 16px 11px 42px;border-radius:999px;border:1px solid rgba(251,231,198,.3);background:rgba(251,231,198,.12);color:var(--cream);font:inherit}
+.search input::placeholder{color:rgba(251,231,198,.75)}
+.logo{text-decoration:none;display:flex;flex-direction:column;align-items:center;color:var(--cream);gap:2px}
+.logo span{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:2.2rem;line-height:1}
+.bag{justify-self:end;position:relative;background:none;border:0;color:var(--cream);cursor:pointer;padding:6px}
+.bag b{position:absolute;top:-2px;right:-4px;background:var(--cream);color:var(--burg);border-radius:50%;min-width:20px;height:20px;font-size:.75rem;display:grid;place-items:center}
+.menu{display:flex;justify-content:center;gap:46px;padding-top:6px;padding-bottom:12px}
+.menu a{text-decoration:none;color:var(--cream);padding:6px 2px;border-bottom:2px solid transparent;font-weight:500;white-space:nowrap}
+.menu a:hover,.menu a.on{color:var(--gold);border-bottom-color:var(--gold)}
+.hero{position:relative;min-height:540px;display:flex;align-items:center;background:var(--cream) url(images/hero.jpg) right bottom/auto 100% no-repeat}
+.hero::before{content:"";position:absolute;right:0;top:0;bottom:0;aspect-ratio:1.594;background:linear-gradient(90deg,var(--cream),transparent 32%);pointer-events:none}
+.hero .wrap{position:relative;width:100%}
+.hero .txt{max-width:540px;padding:48px 0}
+.hero h1{font-size:clamp(2.6rem,5vw,3.9rem);color:var(--burg);font-weight:600}
+.rule{display:flex;align-items:center;gap:10px;color:var(--gold);margin:18px 0}
+.rule::before,.rule::after{content:"";height:1px;background:var(--gold);flex:1;max-width:150px}
+.hero .sub{font-family:"Cormorant Garamond",serif;font-size:1.65rem;line-height:1.25;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--burg);color:var(--cream);border:0;border-radius:999px;padding:15px 30px;font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--burg2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.feats{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
+.feats div{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.9rem;line-height:1.25;gap:6px;color:var(--burg)}
+section{padding:54px 0}
+.title{text-align:center;font-size:clamp(2.1rem,4.5vw,3.2rem);color:var(--burg)}
+.title::after{content:"";display:block;width:180px;height:1px;background:var(--gold);margin:14px auto 30px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;max-width:960px;margin:0 auto}
+.cat{display:block;text-decoration:none;border-radius:50%;aspect-ratio:1;position:relative;overflow:hidden;border:3px solid var(--gold);box-shadow:0 8px 24px rgba(71,16,11,.15)}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat span{position:absolute;left:0;right:0;bottom:0;height:36%;background:linear-gradient(180deg,#5b1220,var(--burg));color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.3rem;line-height:1.05;text-align:center;padding-top:4px}
+.cat:hover{transform:translateY(-3px)}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:22px;max-width:1000px;margin:0 auto}
+.offer{background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:22px;display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.offer .who{text-align:center;border-right:1px solid var(--line);padding-right:14px}
+.offer .who h3{font-size:1.45rem}
+.offer .who small{color:var(--muted)}
+.kay{display:inline-block;border:1px solid var(--burg);padding:4px 10px;font-size:.8rem;letter-spacing:.2em;line-height:1.1;margin-bottom:6px}
+.pill{border-radius:999px;padding:11px 18px;font-weight:500;margin-bottom:10px;background:var(--cream)}
+.pill.dark{background:var(--burg);color:var(--cream)}
+.pill b{font-weight:700}
+.note{font-size:.88rem;color:var(--muted);margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.filters button{border:1px solid var(--burg);background:none;color:var(--burg);border-radius:999px;padding:8px 20px;font:inherit;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--burg);color:var(--cream)}
+.sub2{text-align:center;color:var(--muted);margin:-14px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.grid .none{grid-column:1/-1;text-align:center;color:var(--muted)}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:4/5;display:grid;place-items:center;font-size:3.2rem;width:100%;padding:0;border:0;position:relative;overflow:hidden}
+.thumb.zoom{cursor:zoom-in;background:var(--line)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:1.35rem}
+.card small{color:var(--muted)}
+.price{font-weight:700;margin-top:auto;padding-top:8px}
+.card .btn{justify-content:center;padding:11px 18px;font-size:.92rem;margin-top:8px}
+.soon{text-align:center;color:var(--muted);max-width:520px;margin:0 auto}
+.soon a{color:var(--burg);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;max-width:960px;margin:0 auto}
+.steps div{border-left:3px solid var(--gold);padding-left:14px}
+.steps b{display:block;margin-bottom:4px}
+footer{background:var(--burg);color:var(--cream);padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer .serif{font-size:1.9rem}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#1faa59;color:#fff;border-radius:999px;padding:12px 18px;font-weight:700;text-decoration:none;z-index:4}
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--soft);color:var(--ink);width:min(440px,92vw);padding:22px}
+dialog::backdrop{background:rgba(40,8,6,.6)}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--burg);background:none;color:var(--burg);cursor:pointer}
+dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;margin-top:8px}
+.save{color:#8a6420;font-weight:700;margin-top:8px}
+.total{display:flex;justify-content:space-between;font-weight:700;margin:14px 0;font-size:1.1rem}
+.cartbtn{border:1px solid var(--burg);background:none;color:var(--burg);border-radius:999px;padding:10px 18px;font:inherit;cursor:pointer}
+#zoom{padding:10px;width:auto;max-width:94vw;cursor:zoom-out}
+#zoomImg{display:block;max-width:100%;max-height:84vh;margin:auto;border-radius:12px}
+@media(max-width:860px){.cats{grid-template-columns:repeat(2,1fr);max-width:420px}.offer{grid-template-columns:1fr}.offer .who{border:0;border-bottom:1px solid var(--line);padding:0 0 12px}}
+@media(max-width:720px){
+html{scroll-padding-top:110px}
+.top{grid-template-columns:auto 1fr auto;grid-template-areas:"logo search bag";height:auto;padding-top:10px;padding-bottom:6px;column-gap:10px}
+.logo{grid-area:logo;align-items:flex-start}.logo span{font-size:1.5rem}.logo svg{display:none}.bag{grid-area:bag}.search{grid-area:search;max-width:none}
+.menu{justify-content:flex-start;overflow-x:auto;gap:24px;padding-bottom:8px}
+.hero{display:block;min-height:0;padding-bottom:290px;background-size:auto 290px}
+.hero::before{left:0;top:auto;height:290px;aspect-ratio:auto;background:linear-gradient(180deg,var(--cream),transparent 40%)}
+.hero .txt{padding:30px 0 10px}.feats{gap:20px}.announce i{display:none}.announce{gap:2px 16px;font-size:.88rem}}
+.grp{grid-column:1/-1;font-size:2rem;color:var(--burg);margin:14px 0 0;display:flex;align-items:center;gap:16px}
+.grp::after{content:"";flex:1;height:1px;background:var(--gold)}
+@media(max-width:720px){
+.wrap{padding-left:14px;padding-right:14px}
+section{padding:36px 0}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#gridPacks{grid-template-columns:minmax(0,1fr)}
+.card .body{padding:10px}
+.card h3{font-size:1.12rem}
+.card .btn{padding:11px 6px;font-size:.85rem}
+.offer{padding:18px}
+.qty button{width:36px;height:36px}
+}
+</style>
+</head>
+<body>
+<div class="announce"><span>🎁 Bienvenue chez Glow Box</span><i>|</i><span>Parfums, coffrets et produits beauté</span><i>|</i><span>Livraison partout à Dakar</span></div>
+<header>
+<div class="wrap top">
+<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="Rechercher un produit..." aria-label="Rechercher un produit" autocomplete="off"></div>
+<a class="logo" href="#top" aria-label="Glow Box, accueil">
+<span>Glow Box</span>
+<svg width="150" height="12" viewBox="0 0 150 12" style="color:var(--gold)"><path d="M0 6h60M90 6h60" stroke="currentColor" stroke-width="1"/><path d="M75 0c3 4 5 6 5 8a5 5 0 0 1-10 0c0-2 2-4 5-8z" fill="currentColor"/></svg>
+</a>
+<button class="bag" id="openCart" aria-label="Ouvrir le panier"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="count">0</b></button>
+</div>
+<nav class="wrap menu"><a href="#top" class="on">Accueil</a><a href="#coffrets">Coffrets</a><a href="#parfums">Parfums</a><a href="#brumes">Brumes</a><a href="#packs">Packs</a><a href="#contact">Contact</a></nav>
+</header>
+ 
+<main id="top">
+<div class="hero"><div class="wrap"><div class="txt">
+<h1>Coffrets, parfums et essentiels beauté</h1>
+<div class="rule"><svg width="14" height="18" viewBox="0 0 10 14" fill="currentColor"><path d="M5 0c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8z"/></svg></div>
+<p class="sub">Une sélection raffinée pour Elle, pour Lui et en Mixte.</p>
+<a class="btn" href="#offres">Découvrir nos collections <span aria-hidden="true">→</span></a>
+<div class="feats">
+<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Livraison<br>à Dakar</div>
+<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Paiement<br>à la livraison</div>
+<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9C10 5 6 6 7 9c.5 1.5 3 1 5 0zM12 9c2-4 6-3 5 0-.5 1.5-3 1-5 0z"/></svg>Idées<br>cadeaux</div>
+</div>
+</div></div></div>
+ 
+<section id="offres"><div class="wrap">
+<h2 class="title">Nos Offres</h2>
+<div class="offers" id="offers"></div>
+</div></section>
+ 
+<section id="collections" style="padding-top:10px"><div class="wrap">
+<h2 class="title">Nos Collections</h2>
+<div class="cats">
+<a class="cat" href="#coffrets"><img src="images/cat-coffrets.jpg" alt=""><span>Coffrets<small aria-hidden="true">→</small></span></a>
+<a class="cat" href="#parfums" data-g="Femme"><img src="images/cat-femme.jpg" alt=""><span>Parfums<br>Femme<small aria-hidden="true">→</small></span></a>
+<a class="cat" href="#parfums" data-g="Homme"><img src="images/cat-homme.jpg" alt=""><span>Parfums<br>Homme<small aria-hidden="true">→</small></span></a>
+<a class="cat" href="#packs"><img src="images/cat-packs.jpg" alt=""><span>Packs &amp;<br>Promotions<small aria-hidden="true">→</small></span></a>
+</div>
+</div></section>
+ 
+<section id="coffrets"><div class="wrap">
+<h2 class="title">Coffrets</h2>
+<p class="sub2">12 coffrets disponibles, prêts à offrir.</p>
+<div class="grid" id="gridCoffrets"></div>
+</div></section>
+ 
+<section id="parfums"><div class="wrap">
+<h2 class="title">Parfums</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="gridParf"></div>
+</div></section>
+ 
+<section id="brumes"><div class="wrap">
+<h2 class="title">Brumes</h2>
+<p class="soon">Bientôt disponible. <a class="wlink" href="#" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a> pour connaître nos brumes.</p>
+</div></section>
+ 
+<section id="packs"><div class="wrap">
+<h2 class="title">Packs &amp; Promotions</h2>
+<p class="sub2">9 packs disponibles, de 10 000 à 20 000 FCFA.</p>
+<div class="grid" id="gridPacks"></div>
+</div></section>
+ 
+<section id="livraison"><div class="wrap">
+<h2 class="title">Comment commander</h2>
+<div class="steps">
+<div><b>Choisissez</b>Ajoutez vos coffrets et vos parfums au panier.</div>
+<div><b>Envoyez sur WhatsApp</b>Votre commande arrive pré-remplie, vous ajoutez votre quartier.</div>
+<div><b>Payez à la livraison</b>Nous livrons partout à Dakar et vous réglez à la réception.</div>
+</div>
+</div></section>
+</main>
+ 
+<footer id="contact"><div class="wrap">
+<div><div class="serif">Glow Box</div>Dakar, Sénégal · livraison partout à Dakar</div>
+<div><a id="igLink" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a> · <a class="wlink" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+<div>© 2026 Glow Box</div>
+</div></footer>
+ 
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener">WhatsApp</a>
+ 
+<dialog id="zoom"><img id="zoomImg" alt=""></dialog>
+<dialog id="cart">
+<h3 style="font-size:1.8rem">Votre panier</h3>
+<div id="lines"></div>
+<div class="save" id="save"></div>
+<div class="total"><span>Total</span><span id="total">0 FCFA</span></div>
+<input id="name" placeholder="Votre nom" autocomplete="name">
+<input id="addr" placeholder="Quartier et adresse à Dakar" autocomplete="street-address">
+<div style="display:flex;gap:10px;margin-top:14px">
+<button class="btn" id="send" style="flex:1;justify-content:center">Commander sur WhatsApp</button>
+<button class="cartbtn" id="close">Fermer</button>
+</div>
+</dialog>
+ 
+<script>
+/* À MODIFIER : vos infos */
+var CONFIG={whatsapp:"221000000000",instagram:"https://www.instagram.com/"};
+/* À MODIFIER : vos prix */
+var COFFRET=15000, P1=10000, TRIO=18000, K1=10000, K2=16000;
+var PRODUCTS=[];
+var IMG="images/";
+function imgSrc(n){return (window.IMGDATA&&IMGDATA[n])||IMG+n+".jpg"}
+/* COFFRETS : nom, description, fichier photo (dossier images) */
+[["Bleu de Chanel","Coffret 3 parfums homme, 3 x 30 ml","bleu-de-chanel"],
+["Calvin Klein Voyage","Coffret 3 parfums : CK Be, CK All, CK One","calvin-klein"],
+["Acqua di Giò","Coffret 3 parfums homme Giorgio Armani","giorgio-armani"],
+["Le Male","Coffret 3 parfums homme Jean Paul Gaultier, 3 x 40 ml","jean-paul-gaultier"],
+["Kayali Déjà Vu","Coffret 4 parfums femme, 4 x 30 ml","kayali-1"],
+["Kayali Gourmand","Coffret 4 parfums femme, 4 x 30 ml","kayali-2"],
+["Kayali Pink Box","Coffret 4 parfums femme : vanille, marshmallow, rose","kayali-3"],
+["Kayali Vacay","Set de 4 miniatures femme, 4 x 10 ml","kayali-4"],
+["Lancôme","Coffret 3 parfums femme","lancome"],
+["Louis Vuitton","Coffret 3 eaux de parfum","louis-vuitton"],
+["Paco Rabanne","Coffret 3 parfums homme","paco-rabanne"],
+["Sauvage Dior","Coffret 3 parfums homme","sauvage-dior"]].forEach(function(a,i){PRODUCTS.push({id:"c"+i,type:"coffret",name:a[0],desc:a[1],price:COFFRET,img:imgSrc(a[2]),emoji:"🎁",c:"#f1c7c0"})});
+/* PARFUMS CLASSIQUES : ["Nom","Femme ou Homme","fichier-photo (sans .jpg, facultatif)","description (facultatif)"] */
+[
+["Chanel N°5", "Femme", "chanel-n5", "Chanel · Eau de parfum, 100 ml"],
+["Giorgio Armani My Way", "Femme", "armani-my-way", "Giorgio Armani · Eau de parfum"],
+["Dior J'adore", "Femme", "dior-jadore", "Dior · Eau de parfum, 100 ml"],
+["Jean Paul Gaultier Scandal", "Femme", "gaultier-scandal", "Jean Paul Gaultier · Eau de parfum"],
+["Gucci Flora Gorgeous Gardenia", "Femme", "gucci-flora", "Gucci · Eau de parfum, 100 ml"],
+["Dior Hypnotic Poison", "Femme", "dior-hypnotic-poison", "Dior · Eau de toilette, 100 ml"],
+["YSL Libre", "Femme", "ysl-libre", "Yves Saint Laurent · Eau de parfum, 90 ml"],
+["Acqua di Giò Profumo", "Homme", "acqua-di-gio-profumo", "Giorgio Armani · Parfum"],
+["Azzaro Wanted", "Homme", "azzaro-wanted", "Azzaro · Eau de toilette, 100 ml"],
+["Azzaro The Most Wanted", "Homme", "azzaro-most-wanted", "Azzaro · Parfum, 100 ml"],
+["Bleu de Chanel", "Homme", "bleu-de-chanel-edp", "Chanel · Eau de parfum"],
+["Boss Bottled United", "Homme", "boss-bottled-united", "Hugo Boss · Eau de parfum, 100 ml, édition limitée"],
+["Eternity for Men", "Homme", "eternity-men", "Calvin Klein · Eau de toilette"],
+["Dior Fahrenheit", "Homme", "dior-fahrenheit", "Dior · Parfum, 75 ml"],
+["Sauvage Elixir", "Homme", "sauvage-elixir", "Dior · Elixir, 60 ml"],
+["Terre d'Hermès", "Homme", "terre-d-hermes", "Hermès · Eau de toilette, 50 ml"],
+["Tom Ford Ombré Leather", "Homme", "tom-ford-ombre-leather", "Tom Ford · Eau de parfum"],
+["Versace Pour Homme", "Homme", "versace-pour-homme", "Versace · Eau de toilette, 200 ml"],
+["La Nuit de l'Homme", "Homme", "ysl-nuit-de-lhomme", "Yves Saint Laurent · Le Parfum, 100 ml"],
+["Tom Ford Black Orchid", "Femme", "tom-ford-black-orchid", "Tom Ford · Eau de parfum, 100 ml"],
+["Givenchy Irresistible", "Femme", "givenchy-irresistible", "Givenchy · Eau de parfum, 80 ml"],
+["Thierry Mugler Alien", "Femme", "mugler-alien", "Thierry Mugler · Eau de parfum, 90 ml"],
+["YSL Black Opium", "Femme", "ysl-black-opium", "Yves Saint Laurent · Eau de parfum, 90 ml"],
+["Boss The Scent For Her", "Femme", "boss-the-scent-her", "Hugo Boss · Eau de parfum, 50 ml"],
+["Burberry Gold", "Femme", "burberry-gold", "Burberry · Eau de parfum, 100 ml"],
+["Chloé", "Femme", "chloe", "Chloé · Eau de parfum, 75 ml"],
+["Chloé Intense", "Femme", "chloe-intense", "Chloé · Eau de parfum intense, 100 ml"],
+["Chanel Coco Mademoiselle", "Femme", "coco-mademoiselle", "Chanel · Eau de parfum, 100 ml"],
+["La vie est belle", "Femme", "la-vie-est-belle", "Lancôme · Eau de parfum, 50 ml"],
+["Givenchy L'Interdit", "Femme", "givenchy-linterdit", "Givenchy · Eau de toilette, 50 ml"],
+["Louis Vuitton California Dream", "Femme", "lv-california-dream", "Louis Vuitton · Eau de parfum, 100 ml"],
+["YSL Manifesto", "Femme", "ysl-manifesto", "Yves Saint Laurent · Eau de parfum"],
+["Lancôme Miracle", "Femme", "lancome-miracle", "Lancôme · Eau de parfum, 100 ml"],
+["Miss Dior Chérie", "Femme", "miss-dior-cherie", "Dior · Eau de parfum, 50 ml"],
+["Valentino Uomo Born in Roma", "Homme", "valentino-born-in-roma", "Valentino · Eau de parfum intense, 50 ml"],
+["Le Mâle Elixir", "Homme", "gaultier-le-male-elixir", "Jean Paul Gaultier · Elixir"],
+["YSL Y", "Homme", "ysl-y", "Yves Saint Laurent · Eau de parfum, 60 ml"],
+["Montblanc Legend", "Homme", "montblanc-legend", "Montblanc"],
+["Tom Ford Lost Cherry", "Femme", "tom-ford-lost-cherry", "Tom Ford · Eau de parfum, 100 ml"],
+["Parfums de Marly Delina Exclusif", "Femme", "delina-exclusif", "Parfums de Marly · Parfum, 75 ml"],
+["Dolce & Gabbana Light Blue", "Femme", "dg-light-blue", "Dolce & Gabbana · Eau de toilette, 50 ml"],
+["Carolina Herrera Good Girl", "Femme", "good-girl", "Carolina Herrera · Eau de parfum, 50 ml"],
+["Prada Paradoxe Intense", "Femme", "prada-paradoxe-intense", "Prada · Eau de parfum intense, 50 ml"],
+["Giorgio Armani Sì", "Femme", "armani-si", "Giorgio Armani · Eau de parfum, 100 ml"],
+["Rabanne Invictus Victory Elixir", "Homme", "invictus-victory-elixir", "Rabanne · Parfum intense, 100 ml"],
+["Gucci Bloom", "Femme", "gucci-bloom", "Gucci · Eau de parfum, 100 ml"],
+["Chanel Chance Eau Tendre", "Femme", "chanel-chance-eau-tendre", "Chanel · Eau de toilette, 100 ml"]
+].forEach(function(a,i){
+ PRODUCTS.push({id:"f"+i,type:"parfum",line:"classic",cat:a[1],name:a[0],desc:a[3]||"Eau de parfum",img:a[2]?imgSrc(a[2]):null,price:P1,emoji:a[1]==="Femme"?"🌸":"🌿",c:a[1]==="Femme"?"#f1c7c0":"#d9c8ad"})});
+/* COLLECTION KAYALI : ajoutez des lignes ["Nom","fichier-photo (sans .jpg, facultatif)","description (facultatif)"], */
+[
+["Yum Pistachio Gelato 33", "kayali-pistachio-gelato", "Eau de parfum Kayali"],
+["Vanilla Candy Rock Sugar 42", "kayali-vanilla-candy", "Eau de parfum Kayali"],
+["Déjà Vu White Flower 57", "kayali-deja-vu", "Eau de parfum Kayali"],
+["Eden Juicy Apple 01", "kayali-eden-juicy-apple", "Eau de parfum Kayali, 100 ml"],
+["Yum Boujee Marshmallow 81 Intense", "kayali-boujee-marshmallow", "Eau de parfum intense Kayali, 100 ml"]
+].forEach(function(a,i){
+ PRODUCTS.push({id:"k"+i,type:"parfum",line:"kayali",cat:"Kayali",name:"Kayali "+a[0],desc:a[2]||"Eau de parfum Kayali.",img:a[1]?imgSrc(a[1]):null,price:K1,emoji:"💎",c:"#e8bfd0"})});
+/* PACKS : nom, description, fichier photo (dossier images), prix en FCFA */
+[
+["Pack Cerise", "Gloss milkshake Pink in Sweet, pochette cerises BEENLOVE, rouleau et gua sha en jade, huile à lèvres SHEGLAM", "pack-cerise", 10000],
+["Pack Cherry Fizz", "Parfum Cherry Fizz, palette chocolat, brume Sol de Janeiro Carioca Crush, masque aloe vera, huile à lèvres SHEGLAM", "pack-cherry-fizz", 10000],
+["Pack Pink in Sweet", "Gloss milkshake Pink in Sweet, savon Kormesic, pochette cerises BEENLOVE, masque Karité collagène", "pack-pink-in-sweet", 13000],
+["Pack California Dream", "Parfum Louis Vuitton California Dream, gel douche Rozana Unicorn & Marshmallow 650 ml, patch lèvres, patch yeux SADOER, savon Kormesic", "pack-california-dream", 15000],
+["Pack Candy Fantasy", "Gel douche Rozana Candy Fantasy 650 ml, gloss milkshake Pink in Sweet, brume Sol de Janeiro n°87, patch lèvres", "pack-candy-fantasy", 15000],
+["Pack Éclaire", "Parfum Éclaire, serre-tête à bulles et bracelets roses, pochette cerises BEENLOVE, masque Karité collagène", "pack-eclaire", 15000],
+["Pack Scandal", "Parfum Jean Paul Gaultier Scandal, gel douche Scandal 400 ml, masque Karité collagène, patchs yeux grenade rouge, savon Kormesic", "pack-scandal", 20000],
+["Pack Chance", "Parfum Chance Chanel, masque Karité collagène, patchs yeux grenade, serre-tête à bulles et bracelets, pochette cerises BEENLOVE, savon Kormesic, rouleau et gua sha en jade", "pack-chance", 20000],
+["Pack Black Opium", "Parfum YSL Black Opium, serre-tête à bulles et bracelets violets, patchs yeux caviar, crème douche Balea Fairytale, huile à lèvres SHEGLAM", "pack-black-opium", 20000]
+].forEach(function(a,i){PRODUCTS.push({id:"pk"+i,type:"pack",cat:"Pack",name:a[0],desc:a[1],price:a[3],img:imgSrc(a[2]),emoji:"🎁",c:"#f1c7c0"})});
+var cart={},genre="Tous",term="";
+function fmt(n){return n.toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g," ")+" FCFA"}
+function $(i){return document.getElementById(i)}
+function wa(t){return "https://wa.me/"+CONFIG.whatsapp+(t?"?text="+encodeURIComponent(t):"")}
+function find(id){return PRODUCTS.filter(function(x){return x.id===id})[0]}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function match(p){return !term||norm(p.name+" "+p.desc+" "+(p.cat||"coffret")).indexOf(term)>-1}
+function card(p){return '<article class="card">'+(p.img?'<button class="thumb zoom" data-zoom="'+p.img+'" aria-label="Agrandir la photo de '+p.name+'"><img loading="lazy" src="'+p.img+'" alt="'+p.name+'"></button>':'<div class="thumb" style="background:'+p.c+'">'+p.emoji+'</div>')+'<div class="body">'+(p.cat?'<small>'+p.cat+'</small>':'')+'<h3>'+p.name+'</h3><small>'+p.desc+'</small><div class="price">'+fmt(p.price)+'</div><button class="btn" data-add="'+p.id+'">Ajouter au panier</button></div></article>'}
+function list(a){return a.length?a.map(card).join(""):'<p class="none">Aucun article trouvé.</p>'}
+function offers(){
+ $("offers").innerHTML='<div class="offer"><div class="who"><h3>Parfums Classiques</h3><small>(Homme &amp; Femme)</small></div><div><div class="pill">1 parfum : <b>'+fmt(P1)+'</b></div><div class="pill dark">3 parfums : <b>'+fmt(TRIO)+'</b></div><p class="note">✔ Mix Homme &amp; Femme autorisé (3 au choix)</p></div></div>'
+ +'<div class="offer"><div class="who"><span class="kay">KAY<br>ALI</span><h3>Collection KAYALI</h3></div><div><div class="pill">1 Kayali : <b>'+fmt(K1)+'</b></div><div class="pill dark">2 Kayali : <b>'+fmt(K2)+'</b></div></div></div>';
+}
+function parfGrid(){
+ var items=PRODUCTS.filter(function(p){return p.type==="parfum"&&match(p)&&(genre==="Tous"||p.cat===genre)});
+ if(!items.length)return '<p class="none">Aucun article trouvé.</p>';
+ if(genre!=="Tous")return items.map(card).join("");
+ return [["Femme","Pour Elle"],["Homme","Pour Lui"],["Kayali","Collection Kayali"]].map(function(g){var a=items.filter(function(p){return p.cat===g[0]});return a.length?'<h3 class="grp">'+g[1]+'</h3>'+a.map(card).join(""):""}).join("");
+}
+function init(){
+ $("igLink").href=CONFIG.instagram;$("waFloat").href=wa("Bonjour, j'ai une question.");
+ [].forEach.call(document.querySelectorAll(".wlink"),function(a){a.href=wa("Bonjour, j'ai une question.")});
+ $("gridPacks").innerHTML=list(PRODUCTS.filter(function(p){return p.type==="pack"&&match(p)}));
+ $("gridCoffrets").innerHTML=list(PRODUCTS.filter(function(p){return p.type==="coffret"&&match(p)}));
+ $("filters").innerHTML=["Tous"].concat(["Femme","Homme","Kayali"].filter(function(c){return PRODUCTS.some(function(p){return p.cat===c})})).map(function(g){return '<button aria-pressed="'+(g===genre)+'" data-g="'+g+'">'+g+'</button>'}).join("");
+ $("gridParf").innerHTML=parfGrid();
+}
+function calc(){
+ var s=0,nc=0,nk=0,n=0;
+ Object.keys(cart).forEach(function(id){var p=find(id),q=cart[id];n+=q;if(p.type==="coffret")s+=q*COFFRET;else if(p.type==="pack")s+=q*p.price;else if(p.line==="kayali")nk+=q;else nc+=q});
+ var tc=Math.floor(nc/3)*TRIO+(nc%3)*P1,tk=Math.floor(nk/2)*K2+(nk%2)*K1;
+ return {n:n,nc:nc,nk:nk,total:s+tc+tk,saved:(nc*P1-tc)+(nk*K1-tk)};
+}
+function render(){
+ var ids=Object.keys(cart),c=calc(),h=[];
+ $("lines").innerHTML=ids.length?ids.map(function(id){var p=find(id);
+  return '<div class="line"><span>'+p.name+'<br><small>'+fmt(p.price)+'</small></span><span class="qty"><button data-d="-1" data-id="'+id+'" aria-label="Moins">−</button>'+cart[id]+'<button data-d="1" data-id="'+id+'" aria-label="Plus">+</button></span></div>'}).join(""):"<p>Votre panier est vide. Ajoutez un coffret ou un parfum pour commencer.</p>";
+ $("count").textContent=c.n;$("total").textContent=fmt(c.total);$("send").disabled=!ids.length;
+ if(c.saved>0)h.push("Offres appliquées : vous économisez "+fmt(c.saved));
+ if(c.nc%3)h.push("Ajoutez "+(3-c.nc%3)+" parfum"+(3-c.nc%3>1?"s":"")+" classique"+(3-c.nc%3>1?"s":"")+" pour profiter de 3 à "+fmt(TRIO));
+ if(c.nk%2)h.push("Ajoutez 1 Kayali pour profiter de 2 à "+fmt(K2));
+ $("save").innerHTML=h.join("<br>");
+}
+document.addEventListener("click",function(e){
+ var a=e.target.closest("[data-add]");
+ if(a){cart[a.dataset.add]=(cart[a.dataset.add]||0)+1;render();a.textContent="Ajouté";setTimeout(function(){a.textContent="Ajouter au panier"},900)}
+ var g=e.target.closest("[data-g]");
+ if(g){genre=g.dataset.g;init()}
+ var z=e.target.closest("[data-zoom]");
+ if(z){$("zoomImg").src=z.dataset.zoom;$("zoom").showModal()}
+ var d=e.target.closest("[data-d]");
+ if(d){var id=d.dataset.id;cart[id]+=+d.dataset.d;if(cart[id]<1)delete cart[id];render()}
+});
+$("openCart").onclick=function(){render();$("cart").showModal()};
+$("zoom").onclick=function(){this.close()};
+$("close").onclick=function(){$("cart").close()};
+$("send").onclick=function(){
+ var c=calc(),l=Object.keys(cart).map(function(id){return "- "+cart[id]+" x "+find(id).name});
+ var msg="Bonjour Glow Box, je souhaite commander :\n"+l.join("\n")+(c.saved>0?"\n(offres appliquées)":"")+"\nTotal : "+fmt(c.total)+"\nNom : "+($("name").value||"")+"\nAdresse à Dakar : "+($("addr").value||"")+"\nPaiement à la livraison.";
+ window.open(wa(msg),"_blank");
+};
+$("search").oninput=function(){term=norm(this.value.trim());init()};
+$("search").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();var c=document.querySelector("#coffrets .card, #parfums .card, #packs .card");if(c)c.scrollIntoView({behavior:"smooth",block:"center"})}};
+function spy(){var cur="top";["coffrets","parfums","brumes","packs","contact"].forEach(function(id){if($(id).getBoundingClientRect().top<180)cur=id});
+ [].forEach.call(document.querySelectorAll(".menu a"),function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+cur)})}
+window.addEventListener("scroll",spy,{passive:true});
+offers();init();render();spy();
+</script>
+</body>
+</html>
+ 
